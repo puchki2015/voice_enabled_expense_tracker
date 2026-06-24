@@ -1,0 +1,987 @@
+2026-06-23 22:24:57 | INFO | app.voice.services | Creating expense record user_id=1 amount=75.00 category=transport expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=75.00 category=transport source=portal call_id=None
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=transport amount=75.00 source=portal
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:24:57 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:24:57 | INFO | app.voice.services | Rule parser evaluated transcript preview=update expense 1 to 90 for transport intent=update confidence=0.900 amount=90 category=transport expense_date=2026-06-23 target_expense_id=1 scope=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=update expense 1 to 90 for transport intent=update confidence=0.900
+2026-06-23 22:24:57 | INFO | app.voice.services | Transcript parsed call_id=1 intent=update confidence=0.9 parser_source=rules confirmed=False transcript_preview=update expense 1 to 90 for transport
+2026-06-23 22:24:57 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=update confidence=0.9 parser_source=rules
+2026-06-23 22:24:57 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=update parser_source=rules
+2026-06-23 22:24:57 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all, thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all, thank you. intent=end confidence=0.950
+2026-06-23 22:24:57 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all, thank you.
+2026-06-23 22:24:57 | INFO | app.voice.services | End-of-call phrase received with pending update call_id=1; confirmation still required
+2026-06-23 22:24:57 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=At $15.
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=At $15.
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-no-clarify status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.67
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Portal expense create request received category=coffee amount=10.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:24:57 | INFO | app.voice.services | Creating expense record user_id=1 amount=10.00 category=coffee expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=10.00 category=coffee source=portal call_id=None
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=coffee amount=10.00 source=portal
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Portal expense create request received category=snacks amount=20.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:24:57 | INFO | app.voice.services | Creating expense record user_id=2 amount=20.00 category=snacks expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Expense record saved expense_id=2 user_id=2 amount=20.00 category=snacks source=portal call_id=None
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Expense saved to database expense_id=2 category=snacks amount=20.00 source=portal
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-partial-add
+2026-06-23 22:24:57 | INFO | app.voice.services | Creating new call session provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-partial-add status=STARTED user_id=1
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=Add $15. twilio_confidence=0.96
+2026-06-23 22:24:57 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.96 threshold=0.850 transcript_preview=Add $15.
+2026-06-23 22:24:57 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $15. intent=add confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Add $15. rule_intent=add rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:24:57 | INFO | app.voice.services | LLM fallback completed transcript preview=Add $15. llm_intent=add llm_confidence=0.800 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.8 parser_source=llm confirmed=False transcript_preview=Add $15.
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.8 transcript_preview=Add $15.
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.96
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:24:57 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=2 previous_missing_fields=['category', 'expense_date'] transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=unknown confidence=0.200 amount=22 category=None expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=['category']
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=rules intent=add missing_fields=['category'] next_question=What was the 15 expense for? turn_count=2 twilio_confidence=0.89
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CLARIFICATION parsed_intent=add parser_source=rules twilio_confidence=0.89
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:24:57 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=3 previous_missing_fields=['category'] transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=add confidence=0.750 amount=None category=groceries expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=[]
+2026-06-23 22:24:57 | INFO | app.voice.services | Clarification resolved; moving to confirmation call_id=1 intent=add confidence=0.800 parser_source=rules
+2026-06-23 22:24:57 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.8 parser_source=rules
+2026-06-23 22:24:57 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.93
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-partial-add confirmation_text=yes
+2026-06-23 22:24:57 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:24:57 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:24:57 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:57 | INFO | app.voice.services | Creating expense record user_id=1 amount=22 category=groceries expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=22.00 category=groceries source=call call_id=1
+2026-06-23 22:24:57 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=22.00 category=groceries
+2026-06-23 22:24:57 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:24:57 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-partial-add status=COMPLETED parsed_intent=unknown
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating new call session provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-date-preserve status=STARTED user_id=1
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve transcript_preview=Add $22 for Walmart. twilio_confidence=0.816345
+2026-06-23 22:24:58 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.816 threshold=0.850 transcript_preview=Add $22 for Walmart.
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $22 for Walmart. intent=add confidence=0.980 amount=22 category=walmart. expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add $22 for Walmart. intent=add confidence=0.980
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add $22 for Walmart.
+2026-06-23 22:24:58 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:24:58 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-date-preserve status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.816345
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser evaluated transcript preview=uh maybe buy some books intent=unknown confidence=0.200 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=uh maybe buy some books rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:24:58 | INFO | app.voice.services | LLM fallback completed transcript preview=uh maybe buy some books llm_intent=add llm_confidence=0.910 amount=321.50 category=books expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.91 parser_source=llm confirmed=False transcript_preview=uh maybe buy some books
+2026-06-23 22:24:58 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.91 parser_source=llm
+2026-06-23 22:24:58 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=llm
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:24:58 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating expense record user_id=1 amount=321.50 category=books expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=321.50 category=books source=call call_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=321.50 category=books
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Portal expense create request received category=food amount=100.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating expense record user_id=1 amount=100.00 category=food expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=100.00 category=food source=portal call_id=None
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=food amount=100.00 source=portal
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Portal expense create request received category=travel amount=200.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating expense record user_id=1 amount=200.00 category=travel expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Expense record saved expense_id=2 user_id=1 amount=200.00 category=travel source=portal call_id=None
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Expense saved to database expense_id=2 category=travel amount=200.00 source=portal
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-punct status=STARTED user_id=1
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct transcript_preview=Add 18 for coffee twilio_confidence=0.95
+2026-06-23 22:24:58 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 18 for coffee
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 18 for coffee intent=add confidence=0.980 amount=18 category=coffee expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 18 for coffee intent=add confidence=0.980
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 18 for coffee
+2026-06-23 22:24:58 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:24:58 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-punct status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct confirmation_text=yes, to confirm
+2026-06-23 22:24:58 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=add confidence=0.980
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:24:58 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating expense record user_id=1 amount=18 category=coffee expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=18.00 category=coffee source=call call_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=18.00 category=coffee
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-confirm-punct status=COMPLETED parsed_intent=add
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all. Thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all. Thank you. intent=end confidence=0.950
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all. Thank you.
+2026-06-23 22:24:58 | INFO | app.voice.services | End-of-call command completed call_id=1
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CAEND0001 transcript_preview=That's all. Thank you. twilio_confidence=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating new call session provider_call_id=CAEND0001 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Call session created call_id=2 provider_call_id=CAEND0001 status=STARTED user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=2 twilio_confidence=None threshold=0.850 transcript_preview=That's all. Thank you.
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all. Thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all. Thank you. intent=end confidence=0.950
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=2 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all. Thank you.
+2026-06-23 22:24:58 | INFO | app.voice.services | End-of-call command completed call_id=2
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=2 provider_call_id=CAEND0001 status=COMPLETED parsed_intent=end parser_source=rules twilio_confidence=None
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech requested call end call_id=2 provider_call_id=CAEND0001
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-1 status=STARTED user_id=1
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 transcript_preview=Maybe something new. twilio_confidence=0.12
+2026-06-23 22:24:58 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.120 threshold=0.850 transcript_preview=Maybe something new.
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser evaluated transcript preview=Maybe something new. intent=unknown confidence=0.200 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Maybe something new. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:24:58 | INFO | app.voice.services | LLM fallback completed transcript preview=Maybe something new. llm_intent=add llm_confidence=0.420 amount=None category=groceries expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=Maybe something new.
+2026-06-23 22:24:58 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['amount'] next_question=How much did you spend on groceries? turn_count=1 twilio_confidence=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=Maybe something new.
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.12
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:24:58 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:24:58 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=2 previous_missing_fields=['amount'] transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:24:58 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=unknown confidence=0.200 amount=250 category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:24:58 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=[]
+2026-06-23 22:24:58 | INFO | app.voice.services | Clarification resolved; moving to confirmation call_id=1 intent=add confidence=0.420 parser_source=rules
+2026-06-23 22:24:58 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.42 parser_source=rules
+2026-06-23 22:24:58 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.96
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 confirmation_text=yes
+2026-06-23 22:24:58 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:24:58 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:24:58 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:58 | INFO | app.voice.services | Creating expense record user_id=1 amount=250 category=groceries expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=call call_id=1
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=250.00 category=groceries
+2026-06-23 22:24:58 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:24:58 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=COMPLETED parsed_intent=unknown
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-no-clarify status=STARTED user_id=1
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify transcript_preview=At $15. twilio_confidence=0.67
+2026-06-23 22:24:59 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.670 threshold=0.850 transcript_preview=At $15.
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser evaluated transcript preview=At $15. intent=unknown confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=At $15. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:24:59 | INFO | app.voice.services | LLM fallback completed transcript preview=At $15. llm_intent=add llm_confidence=0.420 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=At $15.
+2026-06-23 22:24:59 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=At $15.
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-no-clarify status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.67
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-on-speech status=STARTED user_id=1
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech transcript_preview=Add 52 for walmart on Jun21 twilio_confidence=0.95
+2026-06-23 22:24:59 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 52 for walmart on Jun21
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 52 for walmart on Jun21 intent=add confidence=0.980 amount=52 category=walmart expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 52 for walmart on Jun21 intent=add confidence=0.980
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 52 for walmart on Jun21
+2026-06-23 22:24:59 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:24:59 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-on-speech status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech transcript_preview=yes twilio_confidence=0.99
+2026-06-23 22:24:59 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook treating confirmation phrase as confirmation call_id=1 provider_call_id=CA-confirm-on-speech status=NEEDS_CONFIRMATION pending_action=add transcript_preview=yes
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=add confidence=0.980
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:24:59 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating expense record user_id=1 amount=52 category=walmart expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=52.00 category=walmart source=call call_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=52.00 category=walmart
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech confirmation path processed call_id=1 provider_call_id=CA-confirm-on-speech status=COMPLETED parsed_intent=add parser_source=rules
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA123456789
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating new call session provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA123456789 status=STARTED user_id=1
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA123456789 transcript_preview=Add 180 for coffee yesterday twilio_confidence=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=None threshold=0.850 transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980 amount=180 category=coffee expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:24:59 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:24:59 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA123456789 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=None
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA123456789 transcript_preview=Add 180 for coffee yesterday twilio_confidence=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=None threshold=0.850 transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980 amount=180 category=coffee expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:24:59 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:24:59 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA123456789 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=None
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA123456789 confirmation_text=yes
+2026-06-23 22:24:59 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:24:59 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating expense record user_id=1 amount=180 category=coffee expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=180.00 category=coffee source=call call_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=180.00 category=coffee
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA123456789 status=COMPLETED parsed_intent=unknown
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 250 for groceries yesterday intent=add confidence=0.980 amount=250 category=groceries expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 250 for groceries yesterday intent=add confidence=0.980
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 250 for groceries yesterday
+2026-06-23 22:24:59 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:24:59 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:24:59 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating expense record user_id=1 amount=250 category=groceries expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=call call_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=250.00 category=groceries
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Portal expense create request received category=coffee amount=99.99 expense_date=2026-06-20 source=portal
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating expense record user_id=1 amount=99.99 category=coffee expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:24:59 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=99.99 category=coffee source=portal call_id=None
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=coffee amount=99.99 source=portal
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:24:59 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:24:59 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser evaluated transcript preview=delete last expense intent=delete confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=last
+2026-06-23 22:24:59 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=delete last expense intent=delete confidence=0.950
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=delete confidence=0.95 parser_source=rules confirmed=False transcript_preview=delete last expense
+2026-06-23 22:24:59 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=delete confidence=0.95 parser_source=rules
+2026-06-23 22:24:59 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=delete parser_source=rules
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=confirm intent=unknown confidence=0.200
+2026-06-23 22:24:59 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=confirm
+2026-06-23 22:24:59 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=delete payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:24:59 | INFO | app.voice.services | Soft deleting expense record expense_id=1 user_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Expense record soft deleted expense_id=1
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmed delete command finished call_id=1 deleted=True intent=delete
+2026-06-23 22:24:59 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Portal expense create request received category=groceries amount=250.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating expense record user_id=1 amount=250.00 category=groceries expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating new call session provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=portal call_id=None
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=groceries amount=250.00 source=portal
+2026-06-23 22:25:19 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-date-preserve status=STARTED user_id=1
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve transcript_preview=Add $22 for Walmart. twilio_confidence=0.816345
+2026-06-23 22:25:19 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.816 threshold=0.850 transcript_preview=Add $22 for Walmart.
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $22 for Walmart. intent=add confidence=0.200 amount=22 category=walmart. expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Add $22 for Walmart. rule_intent=add rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:19 | INFO | app.voice.services | LLM fallback completed transcript preview=Add $22 for Walmart. llm_intent=add llm_confidence=0.900 amount=22 category=walmart expense_date=2023-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.9 parser_source=llm confirmed=False transcript_preview=Add $22 for Walmart.
+2026-06-23 22:25:19 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.9 parser_source=llm
+2026-06-23 22:25:19 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=llm
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-date-preserve status=NEEDS_CONFIRMATION parsed_intent=add parser_source=llm twilio_confidence=0.816345
+2026-06-23 22:25:19 | INFO | app.voice.services | Updating expense record expense_id=1 user_id=1 changes=['amount', 'category']
+2026-06-23 22:25:19 | INFO | app.voice.services | Expense record updated expense_id=1 category=food amount=320.00
+2026-06-23 22:25:19 | INFO | app.voice.services | Soft deleting expense record expense_id=1 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Expense record soft deleted expense_id=1
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-punct status=STARTED user_id=1
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct transcript_preview=Add 18 for coffee twilio_confidence=0.95
+2026-06-23 22:25:19 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 18 for coffee
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 18 for coffee intent=add confidence=0.980 amount=18 category=coffee expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 18 for coffee intent=add confidence=0.980
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 18 for coffee
+2026-06-23 22:25:19 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:19 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-punct status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct confirmation_text=yes, to confirm
+2026-06-23 22:25:19 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=add confidence=0.980
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:19 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating expense record user_id=1 amount=18 category=coffee expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=18.00 category=coffee source=call call_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:19 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=18.00 category=coffee
+2026-06-23 22:25:19 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-confirm-punct status=COMPLETED parsed_intent=add
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 480 for utilities yesterday intent=add confidence=0.980 amount=480 category=utilities expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 480 for utilities yesterday intent=add confidence=0.980
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 480 for utilities yesterday
+2026-06-23 22:25:19 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:19 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all, thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all, thank you. intent=end confidence=0.950
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all, thank you.
+2026-06-23 22:25:19 | INFO | app.voice.services | End-of-call phrase received with pending add call_id=1; auto-saving expense
+2026-06-23 22:25:19 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating expense record user_id=1 amount=480 category=utilities expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=480.00 category=utilities source=call call_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=480.00 category=utilities
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-no-clarify status=STARTED user_id=1
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify transcript_preview=At $15. twilio_confidence=0.67
+2026-06-23 22:25:19 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.670 threshold=0.850 transcript_preview=At $15.
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser evaluated transcript preview=At $15. intent=unknown confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=At $15. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:19 | INFO | app.voice.services | LLM fallback completed transcript preview=At $15. llm_intent=add llm_confidence=0.420 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=At $15.
+2026-06-23 22:25:19 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=At $15.
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-no-clarify status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.67
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Portal expense create request received category=transport amount=75.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating expense record user_id=1 amount=75.00 category=transport expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=75.00 category=transport source=portal call_id=None
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=transport amount=75.00 source=portal
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:19 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:19 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:19 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser evaluated transcript preview=update expense 1 to 90 for transport intent=update confidence=0.900 amount=90 category=transport expense_date=2026-06-23 target_expense_id=1 scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=update expense 1 to 90 for transport intent=update confidence=0.900
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=update confidence=0.9 parser_source=rules confirmed=False transcript_preview=update expense 1 to 90 for transport
+2026-06-23 22:25:19 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=update confidence=0.9 parser_source=rules
+2026-06-23 22:25:19 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=update parser_source=rules
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all, thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:19 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all, thank you. intent=end confidence=0.950
+2026-06-23 22:25:19 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all, thank you.
+2026-06-23 22:25:19 | INFO | app.voice.services | End-of-call phrase received with pending update call_id=1; confirmation still required
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Portal expense create request received category=coffee amount=10.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:20 | INFO | app.voice.services | Creating expense record user_id=1 amount=10.00 category=coffee expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=10.00 category=coffee source=portal call_id=None
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=coffee amount=10.00 source=portal
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Portal expense create request received category=snacks amount=20.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:20 | INFO | app.voice.services | Creating expense record user_id=2 amount=20.00 category=snacks expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Expense record saved expense_id=2 user_id=2 amount=20.00 category=snacks source=portal call_id=None
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Expense saved to database expense_id=2 category=snacks amount=20.00 source=portal
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-partial-add
+2026-06-23 22:25:20 | INFO | app.voice.services | Creating new call session provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-partial-add status=STARTED user_id=1
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=Add $15. twilio_confidence=0.96
+2026-06-23 22:25:20 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.96 threshold=0.850 transcript_preview=Add $15.
+2026-06-23 22:25:20 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $15. intent=add confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Add $15. rule_intent=add rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:20 | INFO | app.voice.services | LLM fallback completed transcript preview=Add $15. llm_intent=add llm_confidence=0.800 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.8 parser_source=llm confirmed=False transcript_preview=Add $15.
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.8 transcript_preview=Add $15.
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.96
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:25:20 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=2 previous_missing_fields=['category', 'expense_date'] transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=unknown confidence=0.200 amount=22 category=None expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=['category']
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=rules intent=add missing_fields=['category'] next_question=What was the 15 expense for? turn_count=2 twilio_confidence=0.89
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CLARIFICATION parsed_intent=add parser_source=rules twilio_confidence=0.89
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:25:20 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=3 previous_missing_fields=['category'] transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=add confidence=0.750 amount=None category=groceries expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=[]
+2026-06-23 22:25:20 | INFO | app.voice.services | Clarification resolved; moving to confirmation call_id=1 intent=add confidence=0.800 parser_source=rules
+2026-06-23 22:25:20 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.8 parser_source=rules
+2026-06-23 22:25:20 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.93
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-partial-add confirmation_text=yes
+2026-06-23 22:25:20 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:20 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:20 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:20 | INFO | app.voice.services | Creating expense record user_id=1 amount=22 category=groceries expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=22.00 category=groceries source=call call_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=22.00 category=groceries
+2026-06-23 22:25:20 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-partial-add status=COMPLETED parsed_intent=unknown
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve
+2026-06-23 22:25:20 | INFO | app.voice.services | Creating new call session provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-date-preserve status=STARTED user_id=1
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve transcript_preview=Add $22 for Walmart. twilio_confidence=0.816345
+2026-06-23 22:25:20 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.816 threshold=0.850 transcript_preview=Add $22 for Walmart.
+2026-06-23 22:25:20 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $22 for Walmart. intent=add confidence=0.200 amount=22 category=walmart. expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Add $22 for Walmart. rule_intent=add rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:20 | INFO | app.voice.services | LLM fallback completed transcript preview=Add $22 for Walmart. llm_intent=add llm_confidence=0.900 amount=22 category=walmart expense_date=2023-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.9 parser_source=llm confirmed=False transcript_preview=Add $22 for Walmart.
+2026-06-23 22:25:20 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.9 parser_source=llm
+2026-06-23 22:25:20 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=llm
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-date-preserve status=NEEDS_CONFIRMATION parsed_intent=add parser_source=llm twilio_confidence=0.816345
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:20 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:20 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:20 | INFO | app.voice.services | Rule parser evaluated transcript preview=uh maybe buy some books intent=unknown confidence=0.200 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=uh maybe buy some books rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:20 | INFO | app.voice.services | LLM fallback completed transcript preview=uh maybe buy some books llm_intent=add llm_confidence=0.910 amount=321.50 category=books expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:20 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.91 parser_source=llm confirmed=False transcript_preview=uh maybe buy some books
+2026-06-23 22:25:20 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.91 parser_source=llm
+2026-06-23 22:25:20 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=llm
+2026-06-23 22:25:20 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:20 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:20 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:20 | INFO | app.voice.services | Creating expense record user_id=1 amount=321.50 category=books expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=321.50 category=books source=call call_id=1
+2026-06-23 22:25:20 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=321.50 category=books
+2026-06-23 22:25:20 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Portal expense create request received category=food amount=100.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating expense record user_id=1 amount=100.00 category=food expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=100.00 category=food source=portal call_id=None
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=food amount=100.00 source=portal
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Portal expense create request received category=travel amount=200.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating expense record user_id=1 amount=200.00 category=travel expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Expense record saved expense_id=2 user_id=1 amount=200.00 category=travel source=portal call_id=None
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Expense saved to database expense_id=2 category=travel amount=200.00 source=portal
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-punct status=STARTED user_id=1
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct transcript_preview=Add 18 for coffee twilio_confidence=0.95
+2026-06-23 22:25:21 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 18 for coffee
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 18 for coffee intent=add confidence=0.980 amount=18 category=coffee expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 18 for coffee intent=add confidence=0.980
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 18 for coffee
+2026-06-23 22:25:21 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:21 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-punct status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct confirmation_text=yes, to confirm
+2026-06-23 22:25:21 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=add confidence=0.980
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:21 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating expense record user_id=1 amount=18 category=coffee expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=18.00 category=coffee source=call call_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=18.00 category=coffee
+2026-06-23 22:25:21 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-confirm-punct status=COMPLETED parsed_intent=add
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all. Thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all. Thank you. intent=end confidence=0.950
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all. Thank you.
+2026-06-23 22:25:21 | INFO | app.voice.services | End-of-call command completed call_id=1
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CAEND0001 transcript_preview=That's all. Thank you. twilio_confidence=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating new call session provider_call_id=CAEND0001 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Call session created call_id=2 provider_call_id=CAEND0001 status=STARTED user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=2 twilio_confidence=None threshold=0.850 transcript_preview=That's all. Thank you.
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all. Thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all. Thank you. intent=end confidence=0.950
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript parsed call_id=2 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all. Thank you.
+2026-06-23 22:25:21 | INFO | app.voice.services | End-of-call command completed call_id=2
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=2 provider_call_id=CAEND0001 status=COMPLETED parsed_intent=end parser_source=rules twilio_confidence=None
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech requested call end call_id=2 provider_call_id=CAEND0001
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-1 status=STARTED user_id=1
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 transcript_preview=Maybe something new. twilio_confidence=0.12
+2026-06-23 22:25:21 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.120 threshold=0.850 transcript_preview=Maybe something new.
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser evaluated transcript preview=Maybe something new. intent=unknown confidence=0.200 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Maybe something new. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:21 | INFO | app.voice.services | LLM fallback completed transcript preview=Maybe something new. llm_intent=add llm_confidence=0.420 amount=None category=groceries expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=Maybe something new.
+2026-06-23 22:25:21 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['amount'] next_question=How much did you spend on groceries? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=Maybe something new.
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.12
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:25:21 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:25:21 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=2 previous_missing_fields=['amount'] transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:25:21 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=unknown confidence=0.200 amount=250 category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=[]
+2026-06-23 22:25:21 | INFO | app.voice.services | Clarification resolved; moving to confirmation call_id=1 intent=add confidence=0.420 parser_source=rules
+2026-06-23 22:25:21 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.42 parser_source=rules
+2026-06-23 22:25:21 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.96
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 confirmation_text=yes
+2026-06-23 22:25:21 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:21 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating expense record user_id=1 amount=250 category=groceries expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=call call_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=250.00 category=groceries
+2026-06-23 22:25:21 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=COMPLETED parsed_intent=unknown
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify
+2026-06-23 22:25:21 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-no-clarify status=STARTED user_id=1
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify transcript_preview=At $15. twilio_confidence=0.67
+2026-06-23 22:25:21 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:21 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.670 threshold=0.850 transcript_preview=At $15.
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser evaluated transcript preview=At $15. intent=unknown confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=At $15. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:21 | INFO | app.voice.services | LLM fallback completed transcript preview=At $15. llm_intent=add llm_confidence=0.420 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=At $15.
+2026-06-23 22:25:21 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:21 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=At $15.
+2026-06-23 22:25:21 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-no-clarify status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.67
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-on-speech status=STARTED user_id=1
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech transcript_preview=Add 52 for walmart on Jun21 twilio_confidence=0.95
+2026-06-23 22:25:22 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 52 for walmart on Jun21
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 52 for walmart on Jun21 intent=add confidence=0.980 amount=52 category=walmart expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 52 for walmart on Jun21 intent=add confidence=0.980
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 52 for walmart on Jun21
+2026-06-23 22:25:22 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:22 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-on-speech status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech transcript_preview=yes twilio_confidence=0.99
+2026-06-23 22:25:22 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook treating confirmation phrase as confirmation call_id=1 provider_call_id=CA-confirm-on-speech status=NEEDS_CONFIRMATION pending_action=add transcript_preview=yes
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=add confidence=0.980
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:22 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating expense record user_id=1 amount=52 category=walmart expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=52.00 category=walmart source=call call_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=52.00 category=walmart
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech confirmation path processed call_id=1 provider_call_id=CA-confirm-on-speech status=COMPLETED parsed_intent=add parser_source=rules
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA123456789
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating new call session provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA123456789 status=STARTED user_id=1
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA123456789 transcript_preview=Add 180 for coffee yesterday twilio_confidence=None
+2026-06-23 22:25:22 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=None threshold=0.850 transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980 amount=180 category=coffee expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:22 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:22 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA123456789 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=None
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA123456789 transcript_preview=Add 180 for coffee yesterday twilio_confidence=None
+2026-06-23 22:25:22 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=None threshold=0.850 transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980 amount=180 category=coffee expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:22 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:22 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA123456789 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=None
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA123456789 confirmation_text=yes
+2026-06-23 22:25:22 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:22 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating expense record user_id=1 amount=180 category=coffee expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=180.00 category=coffee source=call call_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=180.00 category=coffee
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA123456789 status=COMPLETED parsed_intent=unknown
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 250 for groceries yesterday intent=add confidence=0.980 amount=250 category=groceries expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 250 for groceries yesterday intent=add confidence=0.980
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 250 for groceries yesterday
+2026-06-23 22:25:22 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:22 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:22 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating expense record user_id=1 amount=250 category=groceries expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=call call_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=250.00 category=groceries
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Portal expense create request received category=coffee amount=99.99 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating expense record user_id=1 amount=99.99 category=coffee expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:22 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=99.99 category=coffee source=portal call_id=None
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=coffee amount=99.99 source=portal
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:22 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:22 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:22 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser evaluated transcript preview=delete last expense intent=delete confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=last
+2026-06-23 22:25:22 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=delete last expense intent=delete confidence=0.950
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=delete confidence=0.95 parser_source=rules confirmed=False transcript_preview=delete last expense
+2026-06-23 22:25:22 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=delete confidence=0.95 parser_source=rules
+2026-06-23 22:25:22 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=delete parser_source=rules
+2026-06-23 22:25:22 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=confirm intent=unknown confidence=0.200
+2026-06-23 22:25:22 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=confirm
+2026-06-23 22:25:22 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=delete payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:22 | INFO | app.voice.services | Soft deleting expense record expense_id=1 user_id=1
+2026-06-23 22:25:23 | INFO | app.voice.services | Expense record soft deleted expense_id=1
+2026-06-23 22:25:23 | INFO | app.voice.services | Confirmed delete command finished call_id=1 deleted=True intent=delete
+2026-06-23 22:25:23 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Portal expense create request received category=groceries amount=250.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:42 | INFO | app.voice.services | Creating expense record user_id=1 amount=250.00 category=groceries expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:42 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=portal call_id=None
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=groceries amount=250.00 source=portal
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve
+2026-06-23 22:25:42 | INFO | app.voice.services | Creating new call session provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:42 | INFO | app.voice.services | Updating expense record expense_id=1 user_id=1 changes=['amount', 'category']
+2026-06-23 22:25:42 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-date-preserve status=STARTED user_id=1
+2026-06-23 22:25:42 | INFO | app.voice.services | Expense record updated expense_id=1 category=food amount=320.00
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve transcript_preview=Add $22 for Walmart on June 21st. twilio_confidence=0.816345
+2026-06-23 22:25:42 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:42 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.816 threshold=0.850 transcript_preview=Add $22 for Walmart on June 21st.
+2026-06-23 22:25:42 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $22 for Walmart on June 21st. intent=add confidence=0.200 amount=22 category=walmart. expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:42 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Add $22 for Walmart on June 21st. rule_intent=add rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:42 | INFO | app.voice.services | LLM fallback completed transcript preview=Add $22 for Walmart on June 21st. llm_intent=add llm_confidence=0.900 amount=22 category=walmart expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:42 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.9 parser_source=llm confirmed=False transcript_preview=Add $22 for Walmart on June 21st.
+2026-06-23 22:25:42 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.9 parser_source=llm
+2026-06-23 22:25:42 | INFO | app.voice.services | Soft deleting expense record expense_id=1 user_id=1
+2026-06-23 22:25:42 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=llm
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-date-preserve status=NEEDS_CONFIRMATION parsed_intent=add parser_source=llm twilio_confidence=0.816345
+2026-06-23 22:25:42 | INFO | app.voice.services | Expense record soft deleted expense_id=1
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct
+2026-06-23 22:25:42 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:42 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-punct status=STARTED user_id=1
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:42 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct transcript_preview=Add 18 for coffee twilio_confidence=0.95
+2026-06-23 22:25:42 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:42 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 18 for coffee
+2026-06-23 22:25:42 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 18 for coffee intent=add confidence=0.980 amount=18 category=coffee expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:42 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 18 for coffee intent=add confidence=0.980
+2026-06-23 22:25:42 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 18 for coffee
+2026-06-23 22:25:42 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:42 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:42 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:42 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-punct status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct confirmation_text=yes, to confirm
+2026-06-23 22:25:43 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 480 for utilities yesterday intent=add confidence=0.980 amount=480 category=utilities expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:43 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 480 for utilities yesterday intent=add confidence=0.980
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 480 for utilities yesterday
+2026-06-23 22:25:43 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:43 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating expense record user_id=1 amount=18 category=coffee expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all, thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all, thank you. intent=end confidence=0.950
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all, thank you.
+2026-06-23 22:25:43 | INFO | app.voice.services | End-of-call phrase received with pending add call_id=1; auto-saving expense
+2026-06-23 22:25:43 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:43 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=18.00 category=coffee source=call call_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating expense record user_id=1 amount=480 category=utilities expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=18.00 category=coffee
+2026-06-23 22:25:43 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-confirm-punct status=COMPLETED parsed_intent=add
+2026-06-23 22:25:43 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=480.00 category=utilities source=call call_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=480.00 category=utilities
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-no-clarify status=STARTED user_id=1
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Portal expense create request received category=transport amount=75.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating expense record user_id=1 amount=75.00 category=transport expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify transcript_preview=At $15. twilio_confidence=0.67
+2026-06-23 22:25:43 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.670 threshold=0.850 transcript_preview=At $15.
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser evaluated transcript preview=At $15. intent=unknown confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=At $15. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:43 | INFO | app.voice.services | LLM fallback completed transcript preview=At $15. llm_intent=add llm_confidence=0.420 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=At $15.
+2026-06-23 22:25:43 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=75.00 category=transport source=portal call_id=None
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=transport amount=75.00 source=portal
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=At $15.
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-no-clarify status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.67
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser evaluated transcript preview=update expense 1 to 90 for transport intent=update confidence=0.900 amount=90 category=transport expense_date=2026-06-23 target_expense_id=1 scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=update expense 1 to 90 for transport intent=update confidence=0.900
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=update confidence=0.9 parser_source=rules confirmed=False transcript_preview=update expense 1 to 90 for transport
+2026-06-23 22:25:43 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=update confidence=0.9 parser_source=rules
+2026-06-23 22:25:43 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=update parser_source=rules
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all, thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all, thank you. intent=end confidence=0.950
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all, thank you.
+2026-06-23 22:25:43 | INFO | app.voice.services | End-of-call phrase received with pending update call_id=1; confirmation still required
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Portal expense create request received category=coffee amount=10.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating expense record user_id=1 amount=10.00 category=coffee expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=10.00 category=coffee source=portal call_id=None
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=coffee amount=10.00 source=portal
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Portal expense create request received category=snacks amount=20.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating expense record user_id=2 amount=20.00 category=snacks expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Expense record saved expense_id=2 user_id=2 amount=20.00 category=snacks source=portal call_id=None
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Expense saved to database expense_id=2 category=snacks amount=20.00 source=portal
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-partial-add
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating new call session provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-partial-add status=STARTED user_id=1
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=Add $15. twilio_confidence=0.96
+2026-06-23 22:25:43 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.96 threshold=0.850 transcript_preview=Add $15.
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $15. intent=add confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Add $15. rule_intent=add rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:43 | INFO | app.voice.services | LLM fallback completed transcript preview=Add $15. llm_intent=add llm_confidence=0.800 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.8 parser_source=llm confirmed=False transcript_preview=Add $15.
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.8 transcript_preview=Add $15.
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.96
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:25:43 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=2 previous_missing_fields=['category', 'expense_date'] transcript_preview=$22 for June 21st. twilio_confidence=0.89
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=unknown confidence=0.200 amount=22 category=None expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=['category']
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=rules intent=add missing_fields=['category'] next_question=What was the 15 expense for? turn_count=2 twilio_confidence=0.89
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CLARIFICATION parsed_intent=add parser_source=rules twilio_confidence=0.89
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-partial-add transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:25:43 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=3 previous_missing_fields=['category'] transcript_preview=spent on groceries twilio_confidence=0.93
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=add confidence=0.750 amount=None category=groceries expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=[]
+2026-06-23 22:25:43 | INFO | app.voice.services | Clarification resolved; moving to confirmation call_id=1 intent=add confidence=0.800 parser_source=rules
+2026-06-23 22:25:43 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.8 parser_source=rules
+2026-06-23 22:25:43 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-partial-add status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.93
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-partial-add confirmation_text=yes
+2026-06-23 22:25:43 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-partial-add caller_number=+15551234567 user_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:43 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:43 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:43 | INFO | app.voice.services | Creating expense record user_id=1 amount=22 category=groceries expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=22.00 category=groceries source=call call_id=1
+2026-06-23 22:25:43 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=22.00 category=groceries
+2026-06-23 22:25:43 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:43 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-partial-add status=COMPLETED parsed_intent=unknown
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve
+2026-06-23 22:25:44 | INFO | app.voice.services | Creating new call session provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-date-preserve status=STARTED user_id=1
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-date-preserve transcript_preview=Add $22 for Walmart on June 21st. twilio_confidence=0.816345
+2026-06-23 22:25:44 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-date-preserve caller_number=+15551234567 user_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.816 threshold=0.850 transcript_preview=Add $22 for Walmart on June 21st.
+2026-06-23 22:25:44 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add $22 for Walmart on June 21st. intent=add confidence=0.200 amount=22 category=walmart. expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:44 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Add $22 for Walmart on June 21st. rule_intent=add rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:44 | INFO | app.voice.services | LLM fallback completed transcript preview=Add $22 for Walmart on June 21st. llm_intent=add llm_confidence=0.900 amount=22 category=walmart expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:44 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.9 parser_source=llm confirmed=False transcript_preview=Add $22 for Walmart on June 21st.
+2026-06-23 22:25:44 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.9 parser_source=llm
+2026-06-23 22:25:44 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=llm
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-date-preserve status=NEEDS_CONFIRMATION parsed_intent=add parser_source=llm twilio_confidence=0.816345
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:44 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:44 | INFO | app.voice.services | Rule parser evaluated transcript preview=uh maybe buy some books intent=unknown confidence=0.200 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:44 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=uh maybe buy some books rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:44 | INFO | app.voice.services | LLM fallback completed transcript preview=uh maybe buy some books llm_intent=add llm_confidence=0.910 amount=321.50 category=books expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:44 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.91 parser_source=llm confirmed=False transcript_preview=uh maybe buy some books
+2026-06-23 22:25:44 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.91 parser_source=llm
+2026-06-23 22:25:44 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=llm
+2026-06-23 22:25:44 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:44 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:44 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:44 | INFO | app.voice.services | Creating expense record user_id=1 amount=321.50 category=books expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=321.50 category=books source=call call_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=321.50 category=books
+2026-06-23 22:25:44 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Portal expense create request received category=food amount=100.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:44 | INFO | app.voice.services | Creating expense record user_id=1 amount=100.00 category=food expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:44 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=100.00 category=food source=portal call_id=None
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=food amount=100.00 source=portal
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Portal expense create request received category=travel amount=200.00 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:44 | INFO | app.voice.services | Creating expense record user_id=1 amount=200.00 category=travel expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:44 | INFO | app.voice.services | Expense record saved expense_id=2 user_id=1 amount=200.00 category=travel source=portal call_id=None
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Expense saved to database expense_id=2 category=travel amount=200.00 source=portal
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct
+2026-06-23 22:25:44 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-punct status=STARTED user_id=1
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct transcript_preview=Add 18 for coffee twilio_confidence=0.95
+2026-06-23 22:25:44 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 18 for coffee
+2026-06-23 22:25:44 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 18 for coffee intent=add confidence=0.980 amount=18 category=coffee expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:44 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 18 for coffee intent=add confidence=0.980
+2026-06-23 22:25:44 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 18 for coffee
+2026-06-23 22:25:44 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:44 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-punct status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:25:44 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-confirm-punct confirmation_text=yes, to confirm
+2026-06-23 22:25:44 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-punct caller_number=+15551234567 user_id=1
+2026-06-23 22:25:44 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=add confidence=0.980
+2026-06-23 22:25:44 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:44 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:44 | INFO | app.voice.services | Creating expense record user_id=1 amount=18 category=coffee expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=18.00 category=coffee source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=18.00 category=coffee
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-confirm-punct status=COMPLETED parsed_intent=add
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all. Thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all. Thank you. intent=end confidence=0.950
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all. Thank you.
+2026-06-23 22:25:45 | INFO | app.voice.services | End-of-call command completed call_id=1
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CAEND0001 transcript_preview=That's all. Thank you. twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating new call session provider_call_id=CAEND0001 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Call session created call_id=2 provider_call_id=CAEND0001 status=STARTED user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=2 twilio_confidence=None threshold=0.850 transcript_preview=That's all. Thank you.
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser evaluated transcript preview=That's all. Thank you. intent=end confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=That's all. Thank you. intent=end confidence=0.950
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=2 intent=end confidence=0.95 parser_source=rules confirmed=False transcript_preview=That's all. Thank you.
+2026-06-23 22:25:45 | INFO | app.voice.services | End-of-call command completed call_id=2
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=2 provider_call_id=CAEND0001 status=COMPLETED parsed_intent=end parser_source=rules twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech requested call end call_id=2 provider_call_id=CAEND0001
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-1 status=STARTED user_id=1
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 transcript_preview=Maybe something new. twilio_confidence=0.12
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.120 threshold=0.850 transcript_preview=Maybe something new.
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser evaluated transcript preview=Maybe something new. intent=unknown confidence=0.200 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=Maybe something new. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:45 | INFO | app.voice.services | LLM fallback completed transcript preview=Maybe something new. llm_intent=add llm_confidence=0.420 amount=None category=groceries expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=Maybe something new.
+2026-06-23 22:25:45 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['amount'] next_question=How much did you spend on groceries? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=Maybe something new.
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.12
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Twilio transcript continuing clarification flow call_id=1 transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:25:45 | INFO | app.voice.services | Clarification turn received call_id=1 turn_count=2 previous_missing_fields=['amount'] transcript_preview=250 twilio_confidence=0.96
+2026-06-23 22:25:45 | INFO | app.voice.services | Clarification local parse evaluated call_id=1 intent=unknown confidence=0.200 amount=250 category=None expense_date=2026-06-23 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Clarification merged state call_id=1 intent=add parser_source=rules remaining_required_fields=[]
+2026-06-23 22:25:45 | INFO | app.voice.services | Clarification resolved; moving to confirmation call_id=1 intent=add confidence=0.420 parser_source=rules
+2026-06-23 22:25:45 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.42 parser_source=rules
+2026-06-23 22:25:45 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.96
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-1 confirmation_text=yes
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-1 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:45 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating expense record user_id=1 amount=250 category=groceries expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=250.00 category=groceries
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA-low-confidence-1 status=COMPLETED parsed_intent=unknown
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating new call session provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-low-confidence-no-clarify status=STARTED user_id=1
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-low-confidence-no-clarify transcript_preview=At $15. twilio_confidence=0.67
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-low-confidence-no-clarify caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Twilio confidence below threshold; using normal parsing because no clarification state is active call_id=1 twilio_confidence=0.670 threshold=0.850 transcript_preview=At $15.
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser evaluated transcript preview=At $15. intent=unknown confidence=0.200 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser confidence below threshold; invoking LLM fallback transcript preview=At $15. rule_intent=unknown rule_confidence=0.200 threshold=0.700 model=gpt-4o-mini
+2026-06-23 22:25:45 | INFO | app.voice.services | LLM fallback completed transcript preview=At $15. llm_intent=add llm_confidence=0.420 amount=15 category=None expense_date=None target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.42 parser_source=llm confirmed=False transcript_preview=At $15.
+2026-06-23 22:25:45 | INFO | app.voice.services | Clarification state stored call_id=1 parser_source=llm intent=add missing_fields=['category', 'expense_date'] next_question=What was the 15 expense for? turn_count=1 twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript requires clarification call_id=1 parser_source=llm intent=add confidence=0.42 transcript_preview=At $15.
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-low-confidence-no-clarify status=NEEDS_CLARIFICATION parsed_intent=add parser_source=llm twilio_confidence=0.67
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating new call session provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA-confirm-on-speech status=STARTED user_id=1
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech transcript_preview=Add 52 for walmart on Jun21 twilio_confidence=0.95
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=0.95 threshold=0.850 transcript_preview=Add 52 for walmart on Jun21
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 52 for walmart on Jun21 intent=add confidence=0.980 amount=52 category=walmart expense_date=2026-06-21 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 52 for walmart on Jun21 intent=add confidence=0.980
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 52 for walmart on Jun21
+2026-06-23 22:25:45 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:45 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA-confirm-on-speech status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=0.95
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA-confirm-on-speech transcript_preview=yes twilio_confidence=0.99
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA-confirm-on-speech caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook treating confirmation phrase as confirmation call_id=1 provider_call_id=CA-confirm-on-speech status=NEEDS_CONFIRMATION pending_action=add transcript_preview=yes
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=add confidence=0.980
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:45 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating expense record user_id=1 amount=52 category=walmart expense_date=2026-06-21 source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=52.00 category=walmart source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=52.00 category=walmart
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=add parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech confirmation path processed call_id=1 provider_call_id=CA-confirm-on-speech status=COMPLETED parsed_intent=add parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio incoming webhook received caller_number=+15551234567 provider_call_id=CA123456789
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating new call session provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=CA123456789 status=STARTED user_id=1
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA123456789 transcript_preview=Add 180 for coffee yesterday twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=None threshold=0.850 transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980 amount=180 category=coffee expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:45 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:45 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA123456789 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook received caller_number=+15551234567 provider_call_id=CA123456789 transcript_preview=Add 180 for coffee yesterday twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Twilio confidence high enough for normal transcript processing call_id=1 twilio_confidence=None threshold=0.850 transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980 amount=180 category=coffee expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:45 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 180 for coffee yesterday intent=add confidence=0.980
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 180 for coffee yesterday
+2026-06-23 22:25:45 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:45 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio speech webhook processed call_id=1 provider_call_id=CA123456789 status=NEEDS_CONFIRMATION parsed_intent=add parser_source=rules twilio_confidence=None
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio confirmation webhook received caller_number=+15551234567 provider_call_id=CA123456789 confirmation_text=yes
+2026-06-23 22:25:45 | INFO | app.voice.services | Reusing existing call session call_id=1 provider_call_id=CA123456789 caller_number=+15551234567 user_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:45 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:45 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:45 | INFO | app.voice.services | Creating expense record user_id=1 amount=180 category=coffee expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=180.00 category=coffee source=call call_id=1
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=180.00 category=coffee
+2026-06-23 22:25:45 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:45 | INFO | app.api.voice_expenses | Twilio confirmation webhook processed call_id=1 provider_call_id=CA123456789 status=COMPLETED parsed_intent=unknown
+2026-06-23 22:25:46 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:46 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:46 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:46 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:46 | INFO | app.voice.services | Rule parser evaluated transcript preview=Add 250 for groceries yesterday intent=add confidence=0.980 amount=250 category=groceries expense_date=2026-06-22 target_expense_id=None scope=None
+2026-06-23 22:25:46 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=Add 250 for groceries yesterday intent=add confidence=0.980
+2026-06-23 22:25:46 | INFO | app.voice.services | Transcript parsed call_id=1 intent=add confidence=0.98 parser_source=rules confirmed=False transcript_preview=Add 250 for groceries yesterday
+2026-06-23 22:25:46 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=add confidence=0.98 parser_source=rules
+2026-06-23 22:25:46 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=add parser_source=rules
+2026-06-23 22:25:46 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=yes intent=unknown confidence=0.200
+2026-06-23 22:25:46 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=yes
+2026-06-23 22:25:46 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=add payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:46 | INFO | app.voice.services | Creating expense record user_id=1 amount=250 category=groceries expense_date=2026-06-22 source=call call_id=1
+2026-06-23 22:25:46 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=250.00 category=groceries source=call call_id=1
+2026-06-23 22:25:46 | INFO | app.voice.services | Confirmed add command persisted call_id=1 expense_id=1 amount=250.00 category=groceries
+2026-06-23 22:25:46 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules
+2026-06-23 22:25:46 | INFO | app.api.voice_expenses | Portal expense create request received category=coffee amount=99.99 expense_date=2026-06-20 source=portal
+2026-06-23 22:25:46 | INFO | app.voice.services | Creating expense record user_id=1 amount=99.99 category=coffee expense_date=2026-06-20 source=portal call_id=None
+2026-06-23 22:25:46 | INFO | app.voice.services | Expense record saved expense_id=1 user_id=1 amount=99.99 category=coffee source=portal call_id=None
+2026-06-23 22:25:46 | INFO | app.api.voice_expenses | Expense saved to database expense_id=1 category=coffee amount=99.99 source=portal
+2026-06-23 22:25:46 | INFO | app.api.voice_expenses | Voice call session requested caller_number=+15551234567
+2026-06-23 22:25:46 | INFO | app.voice.services | Creating new call session provider_call_id=None caller_number=+15551234567 user_id=1
+2026-06-23 22:25:46 | INFO | app.voice.services | Call session created call_id=1 provider_call_id=None status=STARTED user_id=1
+2026-06-23 22:25:46 | INFO | app.api.voice_expenses | Voice call session created call_id=1 status=STARTED caller_number=+15551234567
+2026-06-23 22:25:46 | INFO | app.voice.services | Rule parser evaluated transcript preview=delete last expense intent=delete confidence=0.950 amount=None category=None expense_date=2026-06-23 target_expense_id=None scope=last
+2026-06-23 22:25:46 | INFO | app.voice.services | Rule parser accepted without LLM fallback transcript preview=delete last expense intent=delete confidence=0.950
+2026-06-23 22:25:46 | INFO | app.voice.services | Transcript parsed call_id=1 intent=delete confidence=0.95 parser_source=rules confirmed=False transcript_preview=delete last expense
+2026-06-23 22:25:46 | INFO | app.voice.services | Storing pending voice command call_id=1 intent=delete confidence=0.95 parser_source=rules
+2026-06-23 22:25:46 | INFO | app.voice.services | Pending voice command stored call_id=1 status=NEEDS_CONFIRMATION intent=delete parser_source=rules
+2026-06-23 22:25:46 | INFO | app.voice.services | Confirmation phrase bypassed LLM fallback transcript preview=confirm intent=unknown confidence=0.200
+2026-06-23 22:25:46 | INFO | app.voice.services | Transcript parsed call_id=1 intent=unknown confidence=0.2 parser_source=rules confirmed=True transcript_preview=confirm
+2026-06-23 22:25:46 | INFO | app.voice.services | Executing confirmed voice command call_id=1 intent=delete payload_keys=['intent', 'amount', 'category', 'expense_date', 'target_expense_id', 'description', 'scope', 'confidence']
+2026-06-23 22:25:46 | INFO | app.voice.services | Soft deleting expense record expense_id=1 user_id=1
+2026-06-23 22:25:46 | INFO | app.voice.services | Expense record soft deleted expense_id=1
+2026-06-23 22:25:46 | INFO | app.voice.services | Confirmed delete command finished call_id=1 deleted=True intent=delete
+2026-06-23 22:25:46 | INFO | app.voice.services | Confirmation turn processed call_id=1 status=COMPLETED intent=unknown parser_source=rules

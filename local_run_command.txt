@@ -1,0 +1,78 @@
+open two terminals from the repo root: C:/Users/agniv/voice_enabled_expense_tracker/docker-compose.yml already defines the backend + Postgres, and the
+  frontend runs separately with Vite.
+
+START THE DOCKER APP FROM DESKTOP
+
+  1. Start backend + database
+
+  cd C:\Users\agniv\voice_enabled_expense_tracker
+  docker compose up --build
+
+  2. Start frontend
+
+  cd C:\Users\agniv\voice_enabled_expense_tracker\frontend
+  npm run dev
+
+  3. Start Backend
+
+  cd backend
+
+  $env:DATABASE_URL="postgresql+psycopg://user:password@localhost:5432/azureops"  ------"sqlite:///./local_dev.db" for local testing
+  $env:OPENAI_API_KEY="test"
+  python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+  python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+  then open a new terminal and execute : ngrok http 8000
+
+  3. Open the apps
+
+  - Frontend: http://localhost:5173
+  - Backend health: http://localhost:8000/health
+
+  Notes:
+
+  - The frontend proxy is already set up in C:/Users/agniv/voice_enabled_expense_tracker/frontend/vite.config.js to send /api requests to
+    http://127.0.0.1:8000.
+
+  - The backend container uses Postgres from docker-compose.yml, so starting just uvicorn manually will only work if you already have the DB reachable.
+
+
+  =====================
+
+
+  Run from docker:
+
+  How to run:
+
+  cd C:\Users\agniv\voice_enabled_expense_tracker
+  docker compose up --build
+
+  Then open:
+
+  - Frontend: http://127.0.0.1:5173
+  - Backend: http://127.0.0.1:8000/docs
+
+
+    IN ANOTHER TERMINAL RUN 
+
+  ngrok http 8000( The same backend port so that call can talk with backend)
+
+  Useful follow-ups:
+
+  docker compose logs -f backend
+  docker compose exec postgres psql -U user -d voice_expense_tracker
+
+  Inside psql:
+
+  \dt
+  SELECT * FROM voice_call_logs ORDER BY id DESC LIMIT 10;
+  SELECT * FROM voice_expenses ORDER BY id DESC LIMIT 10;
+
+  If you still get a password error after this, the usual cause is an old Postgres volume with a different stored password. In
+  that case, reset the stack once with:
+
+  docker compose down -v
+  docker compose up --build
+
+

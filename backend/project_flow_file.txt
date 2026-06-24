@@ -1,0 +1,139 @@
+Here’s the backend structure and how the request flow works.
+
+  Backend Structure
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/backend.md is the design/spec doc for the backend.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/requirements.txt lists the Python dependencies.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/Dockerfile is for containerizing the backend.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/create_tables.py is a helper script to create the database
+    tables.
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/inspect_db.py is a local debug helper for inspecting SQLite
+    tables.
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/local_dev.db is the local SQLite database file used during
+    development.
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/.env holds environment variables like database config and API
+    keys.
+
+  App Folder
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/main.py is the FastAPI entrypoint.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/api/voice_expenses.py contains all API routes.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/config/settings.py loads environment settings.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/database/base.py defines the SQLAlchemy base class.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/database/session.py creates the DB engine and session
+    factory.
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/models.py defines the database models.
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/parser.py parses spoken text into structured
+    commands.
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/services.py contains the business logic for
+    expenses and voice flows.
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/__init__.py exposes voice-related classes and
+    helpers as a package.
+
+  Tests
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/tests/test_voice_backend.py is the end-to-end test suite for
+    the backend.
+
+  How the Project Flows
+
+  1. FastAPI starts from /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/main.py.
+  2. During startup, it reads the database connection, tests the DB, creates tables if needed, and applies a small schema repair for
+     voice_call_logs.
+
+  3. The router from /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/api/voice_expenses.py gets mounted
+     under /api/v1.
+
+  4. Requests use the DB session from /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/database/session.py.
+  5. Expense routes like POST /expenses, GET /expenses, PATCH /expenses/{id}, and DELETE /expenses/{id} call the expense service in /C:/
+     Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/services.py.
+
+  6. Voice routes like POST /voice/calls and POST /voice/calls/{call_id}/utterances also go through /C:/Users/agniv/OneDrive/Desktop/
+     Voice_Enabled_Expense_Tracker/backend/app/voice/services.py.
+
+  7. The service layer calls /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/parser.py to interpret
+     text like “add 250 for groceries yesterday”.
+
+  8. Parsed intent and payload are stored in /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/models.py.
+  9. For Twilio-style calls, the webhook endpoints return XML TwiML responses so the call can continue interactively.
+  10. The test suite in /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/tests/test_voice_backend.py verifies the
+     whole flow end to end.
+
+  The Main Runtime Path
+
+  - Request enters /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/main.py
+  - FastAPI routes it to /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/api/voice_expenses.py
+  - API handler gets a DB session from /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/database/session.py
+  - Handler calls functions in /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/services.py
+  - Services read/write models from /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/models.py
+  - Parser logic in /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/parser.py interprets voice text
+    when needed
+
+  What Each Part Does
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/main.py: app startup, DB checks, router wiring, health
+    route
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/api/voice_expenses.py: HTTP endpoints for CRUD, summary,
+    and voice webhooks
+
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/services.py: business rules and confirmation flow
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/parser.py: keyword/date/amount parsing
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/app/voice/models.py: expense and call log tables
+  - /C:/Users/agniv/OneDrive/Desktop/Voice_Enabled_Expense_Tracker/backend/tests/test_voice_backend.py: validates health, CRUD,
+    summaries, parser, and voice flows
+
+
+
+
+Phone Call
+     |
+     v
+  Twilio / Voice Provider
+     |
+     v
+  Webhook Endpoint
+  [app/api/voice_expenses.py]
+     |
+     |  receives speech + caller info
+     v
+  Call Flow Service
+  [app/voice/services.py]
+     |
+     |  parses the transcript
+     v
+  Command Parser
+  [app/voice/parser.py]
+     |
+     |  produces intent: add / update / delete / list / summary
+     v
+  Business Logic
+  [app/voice/services.py]
+     |
+     |  creates or updates records
+     v
+  Database Models
+  [app/voice/models.py]
+     |
+     v
+  Database
+  (SQLite locally / Postgres later)
+
+  For the startup path:
+
+  FastAPI Start
+     |
+     v
+  [app/main.py]
+     |
+     |  loads settings
+     |  connects to DB
+     |  creates tables if needed
+     v
+  API Routes Ready    
